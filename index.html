@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jaloliddin Rajabov — Frontend Developer & UI/UX Designer based in Uzbekistan. Specializing in modern web development, API integrations, automation systems, and Telegram bots." />
+  <meta name="keywords" content="Jaloliddin Rajabov, Frontend Developer, Web Developer, Uzbekistan, JavaScript, Node.js, Portfolio" />
+  <meta name="author" content="Jaloliddin Rajabov" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Jaloliddin Rajabov — Frontend Developer & Digital Craftsman" />
+  <meta property="og:description" content="Building premium digital experiences with modern web technologies." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#050508" />
+
+  <title>Jaloliddin Rajabov — Frontend Developer & Digital Craftsman</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%2300f5ff'/><stop offset='100%25' stop-color='%238b5cf6'/></linearGradient></defs><text y='.9em' font-size='90' fill='url(%23g)'>J</text></svg>" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Cursor ─────────────────────────────────────────── -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ─── Reading Progress Bar ──────────────────────────── -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <!-- ─── Loader ─────────────────────────────────────────── -->
+  <div id="loader" role="status" aria-label="Loading portfolio">
+    <div class="loader-logo">JR</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-text">Initializing experience</div>
+  </div>
+
+  <!-- ─── Navigation ─────────────────────────────────────── -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="Jaloliddin Rajabov — Home">JR.</a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#about"      class="nav-link" data-section="about">About</a></li>
+      <li><a href="#skills"     class="nav-link" data-section="skills">Skills</a></li>
+      <li><a href="#experience" class="nav-link" data-section="experience">Journey</a></li>
+      <li><a href="#projects"   class="nav-link" data-section="projects">Work</a></li>
+      <li><a href="#contact"    class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-cta" id="nav-cta-btn">
+      <span>Hire Me</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav overlay -->
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+  <!-- Mobile nav panel -->
+  <div class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation" role="dialog">
+    <a href="#about"      class="nav-link" tabindex="-1">About</a>
+    <a href="#skills"     class="nav-link" tabindex="-1">Skills</a>
+    <a href="#experience" class="nav-link" tabindex="-1">Journey</a>
+    <a href="#projects"   class="nav-link" tabindex="-1">Work</a>
+    <a href="#contact"    class="nav-link" tabindex="-1">Contact</a>
+    <br>
+    <a href="#contact" class="btn-primary" style="justify-content:center;margin-top:16px;" tabindex="-1">Hire Me</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Hero section">
+    <div class="hero-bg">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow-2" aria-hidden="true"></div>
+      <div class="hero-glow-3" aria-hidden="true"></div>
+      <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge" aria-label="Status: available for work">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        Available for Opportunities
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="line-1">Crafting</span>
+        <span class="line-2">Digital Worlds</span>
+        <span class="hero-name">— Jaloliddin Rajabov</span>
+      </h1>
+
+      <p class="hero-tagline">
+        Frontend developer & digital craftsman from <strong>Uzbekistan</strong>.
+        I build <strong>fast, beautiful, and purposeful</strong> web experiences —
+        from pixel-perfect interfaces to full-stack automations.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#projects" class="btn-primary" id="hero-work-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          View My Work
+        </a>
+        <a href="#contact" class="btn-ghost" id="hero-contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Let's Talk
+        </a>
+      </div>
+
+      <div class="hero-stats" aria-label="Quick statistics">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="stat-projects">8+</div>
+          <div class="hero-stat-label">Projects Built</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="stat-months">15+</div>
+          <div class="hero-stat-label">Months Coding</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="stat-skills">12+</div>
+          <div class="hero-stat-label">Technologies</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Commitment</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating profile card (desktop) -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card">
+        <div class="hero-card-avatar">JR</div>
+        <div class="hero-card-name">Jaloliddin Rajabov</div>
+        <div class="hero-card-role">Frontend Developer · Uzbekistan</div>
+        <div class="hero-card-tags">
+          <span class="hero-card-tag">JavaScript</span>
+          <span class="hero-card-tag">Node.js</span>
+          <span class="hero-card-tag">Python</span>
+          <span class="hero-card-tag">REST API</span>
+          <span class="hero-card-tag">Figma</span>
+        </div>
+        <div class="hero-card-status">
+          <span class="status-dot"></span>
+          Open to new projects
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════════════════ -->
+  <section id="about" aria-label="About me">
+    <div class="container">
+      <div class="about-glow" aria-hidden="true"></div>
+
+      <div class="about-grid">
+        <!-- Visual left side -->
+        <div class="about-left reveal-left">
+          <div class="about-visual-wrapper">
+            <div class="about-avatar-ring" aria-hidden="true">
+              <div class="ring-outer"></div>
+              <div class="ring-mid"></div>
+              <div class="about-avatar-inner">JR</div>
+            </div>
+
+            <div class="about-badge-cards" aria-hidden="true">
+              <div class="about-badge about-badge-1">
+                &gt; Started March 2024
+              </div>
+              <div class="about-badge about-badge-2">
+                <div class="about-badge-2-num">∞</div>
+                <div class="about-badge-2-text">Lines written</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content right side -->
+        <div class="about-right reveal-right">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Not just code.<br><span class="gradient-text">A mindset.</span></h2>
+
+          <div class="about-body">
+            <p>
+              In <strong>March 2024</strong>, I made a decision that changed everything: I started programming. Not as a hobby — as a pursuit. Since day one, I've treated every project as a chance to push further, build smarter, and deliver something genuinely impressive.
+            </p>
+            <p>
+              I specialize in <strong>modern web development</strong>, with a sharp eye for UX/UI design, API integrations, and automation systems. I don't just build what's asked — I architect what's needed. Whether it's a sleek front end, a robust backend service, or a Telegram bot that automates a business — I approach every challenge with the same relentless precision.
+            </p>
+            <p>
+              Based in <strong>Uzbekistan</strong>, I operate in a global mindset. I've developed a reputation for delivering fast, production-quality work with clean, maintainable code and user-focused digital experiences that actually convert and retain.
+            </p>
+          </div>
+
+          <div class="about-highlights" role="list">
+            <div class="about-highlight" role="listitem">
+              <span class="about-highlight-icon" aria-hidden="true">⚡</span>
+              Fast learner & self-starter
+            </div>
+            <div class="about-highlight" role="listitem">
+              <span class="about-highlight-icon" aria-hidden="true">🎯</span>
+              Detail-obsessed builder
+            </div>
+            <div class="about-highlight" role="listitem">
+              <span class="about-highlight-icon" aria-hidden="true">🌐</span>
+              Remote-ready worldwide
+            </div>
+            <div class="about-highlight" role="listitem">
+              <span class="about-highlight-icon" aria-hidden="true">🤖</span>
+              Automation enthusiast
+            </div>
+            <div class="about-highlight" role="listitem">
+              <span class="about-highlight-icon" aria-hidden="true">🎨</span>
+              UI/UX conscious dev
+            </div>
+            <div class="about-highlight" role="listitem">
+              <span class="about-highlight-icon" aria-hidden="true">📈</span>
+              Continuously improving
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SKILLS
+  ═══════════════════════════════════════════════════════ -->
+  <section id="skills" aria-label="Technical skills">
+    <div class="container">
+      <div class="skills-glow" aria-hidden="true"></div>
+
+      <div class="skills-header">
+        <div class="reveal">
+          <span class="section-label">Skills & Stack</span>
+          <h2 class="section-title">Tools I<br><span class="gradient-text">master daily</span></h2>
+          <p class="section-subtitle">A curated arsenal of technologies I use to craft production-grade digital products.</p>
+        </div>
+      </div>
+
+      <div class="skills-categories" role="list">
+        <!-- Frontend -->
+        <div class="skill-category reveal delay-1" role="listitem" style="--cat-gradient: linear-gradient(90deg,#00f5ff,#3b82f6)">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="--cat-bg:rgba(0,245,255,0.08);--cat-border:rgba(0,245,255,0.15)" aria-hidden="true">🖥️</div>
+            <div>
+              <div class="skill-cat-name">Frontend</div>
+              <div class="skill-cat-count">5 technologies</div>
+            </div>
+          </div>
+          <div class="skill-tags" role="list">
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,245,255,0.08);--tag-hover-border:rgba(0,245,255,0.25);--tag-hover-color:#00f5ff"><span aria-hidden="true">🌐</span> HTML5</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,245,255,0.08);--tag-hover-border:rgba(0,245,255,0.25);--tag-hover-color:#00f5ff"><span aria-hidden="true">🎨</span> CSS3</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,245,255,0.08);--tag-hover-border:rgba(0,245,255,0.25);--tag-hover-color:#00f5ff"><span aria-hidden="true">💅</span> Sass</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,245,255,0.08);--tag-hover-border:rgba(0,245,255,0.25);--tag-hover-color:#00f5ff"><span aria-hidden="true">🅱️</span> Bootstrap</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,245,255,0.08);--tag-hover-border:rgba(0,245,255,0.25);--tag-hover-color:#00f5ff"><span aria-hidden="true">⚡</span> JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-category reveal delay-2" role="listitem" style="--cat-gradient: linear-gradient(90deg,#8b5cf6,#f472b6)">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="--cat-bg:rgba(139,92,246,0.08);--cat-border:rgba(139,92,246,0.15)" aria-hidden="true">⚙️</div>
+            <div>
+              <div class="skill-cat-name">Backend</div>
+              <div class="skill-cat-count">3 technologies</div>
+            </div>
+          </div>
+          <div class="skill-tags" role="list">
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(139,92,246,0.08);--tag-hover-border:rgba(139,92,246,0.25);--tag-hover-color:#8b5cf6"><span aria-hidden="true">🟢</span> Node.js</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(139,92,246,0.08);--tag-hover-border:rgba(139,92,246,0.25);--tag-hover-color:#8b5cf6"><span aria-hidden="true">🐍</span> Python</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(139,92,246,0.08);--tag-hover-border:rgba(139,92,246,0.25);--tag-hover-color:#8b5cf6"><span aria-hidden="true">🗄️</span> PostgreSQL</span>
+          </div>
+        </div>
+
+        <!-- Tools & Other -->
+        <div class="skill-category reveal delay-3" role="listitem" style="--cat-gradient: linear-gradient(90deg,#00ff87,#00f5ff)">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon" style="--cat-bg:rgba(0,255,135,0.08);--cat-border:rgba(0,255,135,0.15)" aria-hidden="true">🛠️</div>
+            <div>
+              <div class="skill-cat-name">Tools & Other</div>
+              <div class="skill-cat-count">7 technologies</div>
+            </div>
+          </div>
+          <div class="skill-tags" role="list">
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">🔗</span> REST API</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">📂</span> Git</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">🐙</span> GitHub</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">📱</span> Responsive</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">🤖</span> Automation</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">✈️</span> Telegram Bots</span>
+            <span class="skill-tag" role="listitem" style="--tag-hover-bg:rgba(0,255,135,0.08);--tag-hover-border:rgba(0,255,135,0.25);--tag-hover-color:#00ff87"><span aria-hidden="true">🎨</span> Figma</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee rows -->
+      <div class="skills-marquee-wrap" aria-hidden="true">
+        <div class="skills-marquee">
+          <!-- duplicated for seamless loop -->
+          <span class="skills-marquee-item">⚡ JavaScript</span>
+          <span class="skills-marquee-item">🖥️ HTML5</span>
+          <span class="skills-marquee-item">🎨 CSS3</span>
+          <span class="skills-marquee-item">💅 Sass</span>
+          <span class="skills-marquee-item">🟢 Node.js</span>
+          <span class="skills-marquee-item">🐍 Python</span>
+          <span class="skills-marquee-item">🗄️ PostgreSQL</span>
+          <span class="skills-marquee-item">🔗 REST API</span>
+          <span class="skills-marquee-item">🐙 GitHub</span>
+          <span class="skills-marquee-item">✈️ Telegram Bots</span>
+          <span class="skills-marquee-item">🎨 Figma</span>
+          <span class="skills-marquee-item">🅱️ Bootstrap</span>
+          <!-- duplicate for loop -->
+          <span class="skills-marquee-item">⚡ JavaScript</span>
+          <span class="skills-marquee-item">🖥️ HTML5</span>
+          <span class="skills-marquee-item">🎨 CSS3</span>
+          <span class="skills-marquee-item">💅 Sass</span>
+          <span class="skills-marquee-item">🟢 Node.js</span>
+          <span class="skills-marquee-item">🐍 Python</span>
+          <span class="skills-marquee-item">🗄️ PostgreSQL</span>
+          <span class="skills-marquee-item">🔗 REST API</span>
+          <span class="skills-marquee-item">🐙 GitHub</span>
+          <span class="skills-marquee-item">✈️ Telegram Bots</span>
+          <span class="skills-marquee-item">🎨 Figma</span>
+          <span class="skills-marquee-item">🅱️ Bootstrap</span>
+        </div>
+      </div>
+
+      <div class="skills-marquee-wrap" aria-hidden="true" style="margin-top:0">
+        <div class="skills-marquee skills-marquee-2">
+          <span class="skills-marquee-item">🤖 Automation Systems</span>
+          <span class="skills-marquee-item">📱 Responsive Design</span>
+          <span class="skills-marquee-item">🔒 API Security</span>
+          <span class="skills-marquee-item">🛒 E-Commerce Dev</span>
+          <span class="skills-marquee-item">📊 SaaS Dashboards</span>
+          <span class="skills-marquee-item">🎯 UX/UI Design</span>
+          <span class="skills-marquee-item">⚙️ CRM Systems</span>
+          <span class="skills-marquee-item">🌍 Web Performance</span>
+          <span class="skills-marquee-item">🤖 Automation Systems</span>
+          <span class="skills-marquee-item">📱 Responsive Design</span>
+          <span class="skills-marquee-item">🔒 API Security</span>
+          <span class="skills-marquee-item">🛒 E-Commerce Dev</span>
+          <span class="skills-marquee-item">📊 SaaS Dashboards</span>
+          <span class="skills-marquee-item">🎯 UX/UI Design</span>
+          <span class="skills-marquee-item">⚙️ CRM Systems</span>
+          <span class="skills-marquee-item">🌍 Web Performance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       EXPERIENCE / JOURNEY TIMELINE
+  ═══════════════════════════════════════════════════════ -->
+  <section id="experience" aria-label="Career journey">
+    <div class="container">
+      <div class="experience-layout">
+        <div class="experience-sticky">
+          <div class="reveal">
+            <span class="section-label">My Journey</span>
+            <h2 class="section-title">From zero<br><span class="gradient-text">to builder.</span></h2>
+            <p class="section-subtitle">
+              Every milestone has been a stepping stone, pushing the boundaries of what I thought was possible.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline" role="list">
+          <div class="timeline-item reveal delay-1" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-date">March 2024</div>
+            <div class="timeline-title">Day One — The Decision</div>
+            <div class="timeline-org">Self-Directed Learning</div>
+            <div class="timeline-desc">
+              Wrote my first HTML file. The spark was immediate. I committed fully — no shortcuts, no slowing down. Learned HTML, CSS, and JavaScript fundamentals through relentless practice.
+            </div>
+            <div class="timeline-tags">
+              <span class="timeline-tag">HTML</span>
+              <span class="timeline-tag">CSS</span>
+              <span class="timeline-tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal delay-2" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-date">Mid 2024</div>
+            <div class="timeline-title">Going Deeper — Full Stack</div>
+            <div class="timeline-org">Backend & Database Exploration</div>
+            <div class="timeline-desc">
+              Expanded into Node.js and Python, unlocked server-side logic, built my first REST APIs, and started working with PostgreSQL databases. Delivered first client projects.
+            </div>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Node.js</span>
+              <span class="timeline-tag">Python</span>
+              <span class="timeline-tag">PostgreSQL</span>
+              <span class="timeline-tag">REST API</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal delay-3" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-date">Late 2024</div>
+            <div class="timeline-title">Automation & Bots</div>
+            <div class="timeline-org">Telegram Bot Platform Development</div>
+            <div class="timeline-desc">
+              Built full Telegram bot ecosystems for real businesses. Automated workflows, notifications, and user management systems that saved hours of manual work daily.
+            </div>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Telegram API</span>
+              <span class="timeline-tag">Python</span>
+              <span class="timeline-tag">Automation</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal delay-4" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-date">Early 2025</div>
+            <div class="timeline-title">Design Systems & SaaS</div>
+            <div class="timeline-org">UI/UX & Product Development</div>
+            <div class="timeline-desc">
+              Dove deep into Figma, design systems, and SaaS architecture. Built CRM platforms and analytics dashboards with real business clients and measurable outcomes.
+            </div>
+            <div class="timeline-tags">
+              <span class="timeline-tag">Figma</span>
+              <span class="timeline-tag">SaaS</span>
+              <span class="timeline-tag">CRM</span>
+              <span class="timeline-tag">UX/UI</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal delay-5" role="listitem">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-date">2025 — Now</div>
+            <div class="timeline-title">AI Integration & Premium Work</div>
+            <div class="timeline-org">Freelance & Open for Opportunities</div>
+            <div class="timeline-desc">
+              Incorporating AI tooling into web products, building intelligent interfaces, and elevating every project to a premium standard. Actively seeking collaborations and full-time roles.
+            </div>
+            <div class="timeline-tags">
+              <span class="timeline-tag">AI Tools</span>
+              <span class="timeline-tag">Freelance</span>
+              <span class="timeline-tag">Full-Stack</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PROJECTS
+  ═══════════════════════════════════════════════════════ -->
+  <section id="projects" aria-label="Featured projects">
+    <div class="container">
+      <div class="projects-glow" aria-hidden="true"></div>
+
+      <div class="projects-header">
+        <div class="reveal">
+          <span class="section-label">Featured Work</span>
+          <h2 class="section-title">Projects that<br><span class="gradient-text">speak louder.</span></h2>
+        </div>
+        <div class="reveal delay-2">
+          <p class="section-subtitle">Real products. Real impact. Every line of code written with purpose.</p>
+        </div>
+      </div>
+
+      <div class="projects-grid" role="list">
+
+        <!-- Project 1: Figma to Code -->
+        <article class="project-card reveal delay-1" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #1a0533 0%, #0d1f3c 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 30% 50%, rgba(0,245,255,0.12) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.12) 0%, transparent 60%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">🖼️</div>
+                <div class="project-thumb-label">Design → Code</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">01</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Design Systems</div>
+            <h3 class="project-title">Figma To Code Conversion</h3>
+            <p class="project-desc">
+              Pixel-perfect conversion of complex Figma designs into production-ready HTML/CSS/JS. Custom animations, responsive grids, and design tokens fully implemented — with zero loss in fidelity.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">HTML5</span>
+              <span class="project-tech-tag">CSS3</span>
+              <span class="project-tech-tag">JavaScript</span>
+              <span class="project-tech-tag">Sass</span>
+              <span class="project-tech-tag">Figma</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View Figma to Code on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of Figma to Code">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: UX/UI Redesign -->
+        <article class="project-card reveal delay-2" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #0a1628 0%, #1a0a2e 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 70% 40%, rgba(244,114,182,0.12) 0%, transparent 55%), radial-gradient(ellipse at 20% 80%, rgba(139,92,246,0.1) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">🎨</div>
+                <div class="project-thumb-label">UX/UI Design</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">02</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">UX Research</div>
+            <h3 class="project-title">UX/UI Redesign Case Study</h3>
+            <p class="project-desc">
+              Full UX audit and redesign of an existing product — from heuristic evaluation and user research through wireframing, prototype, and high-fidelity Figma design with measurable improvements in conversion.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">Figma</span>
+              <span class="project-tech-tag">UX Research</span>
+              <span class="project-tech-tag">Prototyping</span>
+              <span class="project-tech-tag">HTML/CSS</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View UX/UI Redesign on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of UX/UI Redesign">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: AI Website Audit -->
+        <article class="project-card reveal delay-3" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #001a1f 0%, #0a1a0f 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 50% 30%, rgba(0,255,135,0.12) 0%, transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(0,245,255,0.08) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">🤖</div>
+                <div class="project-thumb-label">AI Powered</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">03</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">AI Tools</div>
+            <h3 class="project-title">AI Website Audit Tool</h3>
+            <p class="project-desc">
+              Intelligent web auditing platform that analyzes sites for performance, SEO, accessibility, and UX issues — then generates AI-powered, actionable improvement reports in seconds.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">Python</span>
+              <span class="project-tech-tag">Node.js</span>
+              <span class="project-tech-tag">REST API</span>
+              <span class="project-tech-tag">AI/ML</span>
+              <span class="project-tech-tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View AI Website Audit Tool on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of AI Website Audit Tool">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Telegram Bot Platform -->
+        <article class="project-card reveal delay-1" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #001533 0%, #0a002e 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 40% 60%, rgba(0,245,255,0.1) 0%, transparent 55%), radial-gradient(ellipse at 90% 10%, rgba(59,130,246,0.1) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">✈️</div>
+                <div class="project-thumb-label">Bot Platform</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">04</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Automation</div>
+            <h3 class="project-title">Telegram Bot Platform</h3>
+            <p class="project-desc">
+              Multi-functional Telegram bot ecosystem built for real businesses. Handles user registration, payments, notifications, admin dashboards, and automated workflows — all from within Telegram.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">Python</span>
+              <span class="project-tech-tag">Telegram API</span>
+              <span class="project-tech-tag">PostgreSQL</span>
+              <span class="project-tech-tag">Node.js</span>
+              <span class="project-tech-tag">Automation</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View Telegram Bot Platform on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of Telegram Bot Platform">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: Shopify -->
+        <article class="project-card reveal delay-2" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #0a1500 0%, #1a0a00 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 60% 40%, rgba(0,255,135,0.1) 0%, transparent 55%), radial-gradient(ellipse at 20% 80%, rgba(244,114,182,0.08) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">🛒</div>
+                <div class="project-thumb-label">E-Commerce</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">05</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">E-Commerce</div>
+            <h3 class="project-title">Shopify Store Optimization</h3>
+            <p class="project-desc">
+              Complete Shopify store overhaul — custom theme development, performance optimization, conversion rate improvements, and third-party API integrations. Results: faster load times and measurable sales lift.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">Shopify</span>
+              <span class="project-tech-tag">JavaScript</span>
+              <span class="project-tech-tag">CSS3</span>
+              <span class="project-tech-tag">REST API</span>
+              <span class="project-tech-tag">Figma</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View Shopify Store Optimization on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of Shopify Store Optimization">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: SaaS Dashboard -->
+        <article class="project-card reveal delay-3" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #150033 0%, #001533 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 30% 50%, rgba(139,92,246,0.12) 0%, transparent 55%), radial-gradient(ellipse at 75% 25%, rgba(59,130,246,0.1) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">📊</div>
+                <div class="project-thumb-label">SaaS Platform</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">06</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">SaaS</div>
+            <h3 class="project-title">SaaS Dashboard</h3>
+            <p class="project-desc">
+              Multi-tenant SaaS analytics dashboard with real-time data visualization, user management, billing integration, and customizable reporting — built for scale from day one.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">JavaScript</span>
+              <span class="project-tech-tag">Node.js</span>
+              <span class="project-tech-tag">PostgreSQL</span>
+              <span class="project-tech-tag">REST API</span>
+              <span class="project-tech-tag">CSS3</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View SaaS Dashboard on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of SaaS Dashboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7: CRM System -->
+        <article class="project-card reveal delay-1" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #001a15 0%, #150030 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 50% 50%, rgba(0,245,255,0.08) 0%, transparent 55%), radial-gradient(ellipse at 85% 15%, rgba(0,255,135,0.08) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">⚙️</div>
+                <div class="project-thumb-label">CRM System</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">07</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Business Tools</div>
+            <h3 class="project-title">CRM System</h3>
+            <p class="project-desc">
+              Custom CRM platform tailored for SMBs — contact management, deal pipeline, task automation, activity logging, and reporting. Replaced expensive off-the-shelf solutions with a purpose-built system.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">Node.js</span>
+              <span class="project-tech-tag">PostgreSQL</span>
+              <span class="project-tech-tag">JavaScript</span>
+              <span class="project-tech-tag">REST API</span>
+              <span class="project-tech-tag">Figma</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View CRM System on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of CRM System">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 8: AI Portfolio Builder -->
+        <article class="project-card reveal delay-2" role="listitem">
+          <div class="project-thumb">
+            <div class="project-thumb-bg" style="background: linear-gradient(135deg, #0a0020 0%, #002020 100%)">
+              <div class="project-thumb-pattern" style="background: radial-gradient(ellipse at 30% 30%, rgba(244,114,182,0.1) 0%, transparent 55%), radial-gradient(ellipse at 70% 70%, rgba(0,245,255,0.1) 0%, transparent 55%); position:absolute;inset:0;"></div>
+              <div class="project-thumb-content">
+                <div class="project-thumb-icon">🚀</div>
+                <div class="project-thumb-label">AI Builder</div>
+              </div>
+            </div>
+            <div class="project-thumb-overlay"></div>
+            <div class="project-number">08</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">AI Product</div>
+            <h3 class="project-title">AI Portfolio Builder</h3>
+            <p class="project-desc">
+              AI-powered tool that generates fully personalized portfolio websites from a simple prompt. Includes theme customization, real-time preview, export, and one-click deployment — zero code required.
+            </p>
+            <div class="project-tech" aria-label="Technologies used">
+              <span class="project-tech-tag">JavaScript</span>
+              <span class="project-tech-tag">Python</span>
+              <span class="project-tech-tag">AI/ML API</span>
+              <span class="project-tech-tag">Node.js</span>
+              <span class="project-tech-tag">PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link github" aria-label="View AI Portfolio Builder on GitHub">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="#" class="project-link demo" aria-label="View live demo of AI Portfolio Builder">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════════════════ -->
+  <section id="contact" aria-label="Contact section">
+    <div class="container">
+      <div class="contact-glow" aria-hidden="true"></div>
+
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="reveal">
+            <span class="section-label">Get In Touch</span>
+            <h2 class="section-title">Let's build<br><span class="gradient-text">something great.</span></h2>
+            <p class="section-subtitle">
+              Whether you have a project in mind, a position to fill, or just want to connect — my inbox is always open.
+            </p>
+          </div>
+
+          <div class="contact-info-cards reveal delay-2">
+            <a href="mailto:jaloliddinrajabov692@gmail.com" class="contact-info-card" aria-label="Send email to jaloliddinrajabov692@gmail.com">
+              <div class="contact-card-icon" style="background:rgba(0,245,255,0.08);border:1px solid rgba(0,245,255,0.15)" aria-hidden="true">📧</div>
+              <div>
+                <div class="contact-card-label">Email</div>
+                <div class="contact-card-value">jaloliddinrajabov692@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="https://t.me/Jaloliddin_rajabov" class="contact-info-card" target="_blank" rel="noopener noreferrer" aria-label="Message on Telegram @Jaloliddin_rajabov">
+              <div class="contact-card-icon" style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15)" aria-hidden="true">✈️</div>
+              <div>
+                <div class="contact-card-label">Telegram</div>
+                <div class="contact-card-value">@Jaloliddin_rajabov</div>
+              </div>
+            </a>
+
+            <a href="tel:+998770033480" class="contact-info-card" aria-label="Call +998 77 003 34 80">
+              <div class="contact-card-icon" style="background:rgba(0,255,135,0.08);border:1px solid rgba(0,255,135,0.15)" aria-hidden="true">📞</div>
+              <div>
+                <div class="contact-card-label">Phone</div>
+                <div class="contact-card-value">+998 77 003 34 80</div>
+              </div>
+            </a>
+
+            <div class="contact-info-card" style="cursor:default" aria-label="Location: Uzbekistan">
+              <div class="contact-card-icon" style="background:rgba(244,114,182,0.08);border:1px solid rgba(244,114,182,0.15)" aria-hidden="true">📍</div>
+              <div>
+                <div class="contact-card-label">Location</div>
+                <div class="contact-card-value">Uzbekistan 🇺🇿</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal-right" aria-label="Contact form">
+          <div class="form-title">Send a message</div>
+          <form id="contact-form" novalidate aria-label="Contact form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="form-name">Name</label>
+                <input type="text" id="form-name" name="name" class="form-input" placeholder="Your name" autocomplete="name" required aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="form-email">Email</label>
+                <input type="email" id="form-email" name="email" class="form-input" placeholder="your@email.com" autocomplete="email" required aria-required="true" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="form-subject">Subject</label>
+              <input type="text" id="form-subject" name="subject" class="form-input" placeholder="What's this about?" required aria-required="true" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="form-message">Message</label>
+              <textarea id="form-message" name="message" class="form-textarea" placeholder="Tell me about your project or idea..." required aria-required="true"></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="contact-submit-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Jaloliddin Rajabov</div>
+          <p class="footer-brand-desc">
+            Frontend Developer & Digital Craftsman from Uzbekistan. Building premium web experiences that convert and inspire.
+          </p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub profile" title="GitHub">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://t.me/Jaloliddin_rajabov" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Telegram profile" title="Telegram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <a href="mailto:jaloliddinrajabov692@gmail.com" class="footer-social-link" aria-label="Email" title="Email">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-col-links">
+            <li><a href="#about"      class="footer-col-link">About</a></li>
+            <li><a href="#skills"     class="footer-col-link">Skills</a></li>
+            <li><a href="#experience" class="footer-col-link">Journey</a></li>
+            <li><a href="#projects"   class="footer-col-link">Projects</a></li>
+            <li><a href="#contact"    class="footer-col-link">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-col-links">
+            <li><a href="mailto:jaloliddinrajabov692@gmail.com" class="footer-col-link">Email Me</a></li>
+            <li><a href="https://t.me/Jaloliddin_rajabov" target="_blank" rel="noopener noreferrer" class="footer-col-link">Telegram</a></li>
+            <li><a href="tel:+998770033480" class="footer-col-link">+998770033480</a></li>
+            <li><span class="footer-col-link" style="cursor:default">Uzbekistan 🇺🇿</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 Jaloliddin Rajabov. All rights reserved.</div>
+        <div class="footer-built">
+          Built with <span class="footer-heart" aria-hidden="true">♥</span> in Uzbekistan
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Toast Notification ─────────────────────────────── -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">✅</span>
+    <span id="toast-msg">Message sent successfully!</span>
+  </div>
+
+  <!-- ─── Back to Top ────────────────────────────────────── -->
+  <button id="back-top" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
